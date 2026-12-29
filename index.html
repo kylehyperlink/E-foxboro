@@ -364,6 +364,18 @@
         }
 
         /* Feature cards */
+        @supports (grid-template-rows: subgrid) {
+            @media (min-width: 769px) {
+                .feature-card {
+                    display: grid;
+                    grid-row: span 3;
+                    grid-template-rows: subgrid;
+                    row-gap: 0;
+                    align-items: start;
+                }
+            }
+        }
+
         .feature-card {
             text-align: center;
             padding: 2.5rem 1.5rem;
@@ -489,6 +501,17 @@
             color: var(--color-light);
         }
 
+        /* Approvals section */
+        .approvals-list {
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .approvals-list h3 {
+            margin: 0 0 2rem 2.5rem;
+            color: var(--color-primary);
+        }
+
         /* Comparison section */
         .comparison {
             display: grid;
@@ -502,25 +525,19 @@
             text-align: center;
             position: relative;
             transition: var(--transition-smooth);
-        }
-
-        .comparison-traditional {
-            background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%);
-            border: 2px solid #ef4444;
+            background: var(--color-light);
+            border: 1px solid var(--color-gray-light);
+            border-top: 3px solid var(--color-gray);
         }
 
         .comparison-opportunity {
-            background: linear-gradient(135deg, #f0fdf4 0%, #bbf7d0 100%);
-            border: 2px solid #22c55e;
+            border-top-color: var(--color-accent);
         }
 
         .comparison-card h3 {
             margin-bottom: 1.5rem;
             font-size: 1.5rem;
         }
-
-        .comparison-traditional h3 { color: #dc2626; }
-        .comparison-opportunity h3 { color: #16a34a; }
 
         .comparison-card p {
             margin-bottom: 2rem;
@@ -532,9 +549,6 @@
             font-size: 2rem;
             font-weight: 400;
         }
-
-        .comparison-traditional .comparison-highlight { color: #dc2626; }
-        .comparison-opportunity .comparison-highlight { color: #16a34a; }
 
         @media (max-width: 768px) {
             .comparison {
@@ -653,6 +667,10 @@
             background: linear-gradient(135deg, var(--color-light) 0%, var(--color-white) 100%);
         }
 
+        .brochure-section .section-header p {
+            color: var(--color-gray-dark);
+        }
+
         .brochure-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -694,7 +712,8 @@
             transition: var(--transition-smooth);
         }
 
-        .brochure-preview:hover .brochure-overlay {
+        .brochure-preview:hover .brochure-overlay,
+        .brochure-preview:focus-within .brochure-overlay {
             opacity: 1;
         }
 
@@ -713,9 +732,9 @@
             transition: var(--transition-smooth);
         }
 
-        .brochure-button:hover {
+        .brochure-button:hover,
+        .brochure-button:focus-visible {
             background: var(--color-accent);
-            color: var(--color-white);
             transform: translateY(-2px);
         }
 
@@ -745,7 +764,7 @@
             content: '✓';
             position: absolute;
             left: 0;
-            color: var(--color-accent);
+            color: var(--color-gray-dark);
             font-weight: bold;
             font-size: 1.25rem;
         }
@@ -762,9 +781,9 @@
             transition: var(--transition-fast);
         }
 
-        .brochure-link:hover {
-            color: var(--color-accent);
-            padding-bottom: 0.5rem;
+        .brochure-link:hover,
+        .brochure-link:focus-visible {
+            border-color: var(--color-primary);
         }
 
         @media (max-width: 768px) {
@@ -863,9 +882,9 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <h1>The Sharon Lifestyle.<br>Perfected.</h1>
-            <p class="hero-subtitle">A shovel-ready custom home opportunity in one of Massachusetts' most sought-after communities.</p>
-            <a href="#features" class="hero-cta">Discover More</a>
+            <h1>Build a Custom Home<br>in Sharon</h1>
+            <p class="hero-subtitle">A 1.38-acre wooded lot at 449 E Foxboro Street with permitted plans for a custom home.</p>
+            <a href="#features" class="hero-cta">Explore the Property</a>
         </div>
         <div class="scroll-indicator"></div>
     </section>
@@ -874,8 +893,8 @@
     <section id="features" class="section">
         <div class="container">
             <div class="section-header fade-in">
-                <h2>Imagine Your Perfect Home.<br>Now, Build It Without The Wait.</h2>
-                <p>This is a rare opportunity to bypass the years of planning and approvals. We present a magnificent 1.38-acre wooded lot complete with fully permitted architectural plans for a 3-bedroom, 2-bathroom home with office and pool.</p>
+                <h2>A Wooded Lot<br>With Plans in Place</h2>
+                <p>The architectural plans call for a three-bedroom, two-bath home with an office and a pool.</p>
             </div>
 
             <div class="grid-4">
@@ -886,13 +905,13 @@
                         </svg>
                     </div>
                     <h3>Elite Education</h3>
-                    <p>Home to the A+-rated Sharon Public Schools, recently ranked in the top 10 in Massachusetts, providing access to world-class education.</p>
+                    <p>Sharon Public Schools earned an A+ rating and has ranked among the top 10 in Massachusetts.</p>
                 </div>
 
                 <div class="feature-card slide-up">
                     <div class="feature-icon">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h1a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.884 4.078l.83-1.379a1 1 0 011.705 0l.83 1.379M11 19V7M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3l-6 8h3l-5 6h16l-5-6h3L12 3zM12 17v4"></path>
                         </svg>
                     </div>
                     <h3>A Life Outdoors</h3>
@@ -901,8 +920,9 @@
 
                 <div class="feature-card slide-up">
                     <div class="feature-icon">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="5" y="3" width="14" height="15" rx="3"></rect>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10h14M12 3v7M8 18l-2 3m10-3 2 3M9 14h.01M15 14h.01"></path>
                         </svg>
                     </div>
                     <h3>Strategic Convenience</h3>
@@ -916,7 +936,7 @@
                         </svg>
                     </div>
                     <h3>Vibrant Community</h3>
-                    <p>A diverse, welcoming, and highly educated community ranked a top place to raise a family in Norfolk County.</p>
+                    <p>A welcoming community in Norfolk County.</p>
                 </div>
             </div>
         </div>
@@ -926,8 +946,8 @@
     <section class="section-small">
         <div class="container">
             <div class="section-header fade-in">
-                <h2>A Vision of Modern Luxury</h2>
-                <p>The approved design blends timeless architecture with contemporary living.</p>
+                <h2>Explore the Proposed Home</h2>
+                <p>See architectural renderings of the home, including the kitchen, great room, and pool.</p>
             </div>
 
             <div class="gallery fade-in">
@@ -964,8 +984,9 @@
             <div class="grid-4 fade-in">
                 <div class="feature-card slide-up" style="border-left: 4px solid var(--color-accent);">
                     <div class="feature-icon">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2v0a2 2 0 01-2-2v-5a2 2 0 00-2-2H8z"></path>
+                        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="5" y="3" width="14" height="15" rx="3"></rect>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10h14M12 3v7M8 18l-2 3m10-3 2 3M9 14h.01M15 14h.01"></path>
                         </svg>
                     </div>
                     <h3>MBTA Commuter Rail</h3>
@@ -994,8 +1015,8 @@
 
                 <div class="feature-card slide-up" style="border-left: 4px solid var(--color-accent);">
                     <div class="feature-icon">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 1.657-2.657 1.657-2.657A8 8 0 0118.657 16.657z"></path>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7zM13 7v2m0 2v2m0 2v2"></path>
                         </svg>
                     </div>
                     <h3>Entertainment</h3>
@@ -1024,10 +1045,6 @@
                     <span class="stat-label">Months Saved</span>
                 </div>
                 <div class="slide-up">
-                    <span class="stat-number">100%</span>
-                    <span class="stat-label">Permitted</span>
-                </div>
-                <div class="slide-up">
                     <span class="stat-number">Top 10</span>
                     <span class="stat-label">School Ranking</span>
                 </div>
@@ -1040,13 +1057,13 @@
         <div class="container">
             <div class="section-header fade-in">
                 <h2>The Heavy Lifting is Complete</h2>
-                <p>Years of planning, engineering, and approvals have been meticulously completed.</p>
+                <p>See which approvals are in place and what work has been completed.</p>
             </div>
 
             <div class="grid-2 fade-in" style="max-width: 1200px; margin: 0 auto;">
                 <div style="padding: 0 2rem;">
-                    <h3 style="margin-bottom: 2rem; color: var(--color-primary); text-align: center;">Completed Approvals</h3>
-                    <div style="max-width: 450px; margin: 0 auto;">
+                    <div class="approvals-list">
+                        <h3>Completed Approvals</h3>
                         <div style="display: flex; align-items: start; margin-bottom: 1rem;">
                             <svg style="width: 1.5rem; height: 1.5rem; margin-right: 1rem; flex-shrink: 0; color: #22c55e;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -1075,8 +1092,8 @@
                 </div>
 
                 <div style="padding: 0 2rem;">
-                    <h3 style="margin-bottom: 2rem; color: var(--color-primary); text-align: center;">Completed Work & Documentation</h3>
-                    <div style="max-width: 450px; margin: 0 auto;">
+                    <div class="approvals-list">
+                        <h3>Completed Work & Documentation</h3>
                         <div style="display: flex; align-items: start; margin-bottom: 1rem;">
                             <svg style="width: 1.5rem; height: 1.5rem; margin-right: 1rem; flex-shrink: 0; color: #3b82f6;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
@@ -1159,7 +1176,7 @@
             </div>
 
             <div class="comparison">
-                <div class="comparison-card comparison-traditional slide-up">
+                <div class="comparison-card slide-up">
                     <h3>The Traditional Process</h3>
                     <p>Land Purchase → Architect Selection → Design & Engineering → Zoning & Permitting...</p>
                     <div class="comparison-highlight">1.5 - 2.5+ Years<br>Before Construction</div>
@@ -1178,9 +1195,9 @@
     <section id="contact" class="section contact">
         <div class="container">
             <div class="fade-in">
-                <h2>Your Future Begins Now</h2>
-                <p>To receive a full set of architectural plans and to schedule a private site walk of this magnificent property, please contact us today.</p>
-                <a href="mailto:Kerry.Dowlin@cbrealty.com?subject=Inquiry%20for%20449%20E%20Foxboro%20St" class="contact-cta">Request Information</a>
+                <h2>Request the Plans or a Site Walk</h2>
+                <p>Contact Kerry Dowlin at Coldwell Banker Realty for the full set of architectural plans or to schedule a private site walk.</p>
+                <a href="mailto:Kerry.Dowlin@cbrealty.com?subject=Inquiry%20for%20449%20E%20Foxboro%20St" class="contact-cta">Email Kerry Dowlin</a>
             </div>
         </div>
     </section>
